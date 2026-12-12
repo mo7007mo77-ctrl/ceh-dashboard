@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كورس CEH · عادل الدرمكي</title>
-<meta name="claude:search" content="لوحة متابعة لكورس CEH في مسار الفريق الأحمر مدته 50 ساعة: جدول الحصص بالتواريخ أسبوع شغال وأسبوع راحة، الساعات المنجزة والمتبقية، خيار ساعة إضافية يعيد حساب تاريخ الانتهاء، وقائمة دروس المحتوى بعلامات إنجاز. تصميم عربي من اليمين لليسار بلون أحمر غامق، يشبه متتبع تقدم أو خطة دراسية.">
+<meta name="claude:search" content="لوحة متابعة لكورس CEH في مسار الفريق الأحمر مدته 50 ساعة: جدول الحصص بالتواريخ أسبوع شغال وأسبوع راحة، الساعات المنجزة والمتبقية، خيار محاضرة إضافية يعيد حساب تاريخ الانتهاء، وقائمة دروس المحتوى بعلامات إنجاز. تصميم عربي من اليمين لليسار بلون أحمر غامق، يشبه متتبع تقدم أو خطة دراسية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -127,6 +127,9 @@ h2{font-size:24px;font-weight:600;line-height:1.3;margin:0 0 4px}
 .qr input{min-height:40px;width:100%;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 .big{font-size:22px;color:var(--gold2);font-weight:600}
 .mods{display:grid;gap:10px}
+.ln{display:inline-block;font-size:12px;color:var(--gold);margin-bottom:2px}
+.sel{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;color-scheme:dark}
+.ro .sel{pointer-events:none}
 .pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .pc{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
 .pc b{font-weight:600}
@@ -180,7 +183,7 @@ footer{border-top:1px solid var(--hair);padding:22px 0 44px;color:var(--mute);fo
 <script id="main">{
 const SRC=document.getElementById('main').textContent;
 const CSS=document.getElementById('css').textContent;
-const HEAD="\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>كورس CEH · عادل الدرمكي</title>\n<meta name=\"claude:search\" content=\"لوحة متابعة لكورس CEH في مسار الفريق الأحمر مدته 50 ساعة: جدول الحصص بالتواريخ أسبوع شغال وأسبوع راحة، الساعات المنجزة والمتبقية، خيار ساعة إضافية يعيد حساب تاريخ الانتهاء، وقائمة دروس المحتوى بعلامات إنجاز. تصميم عربي من اليمين لليسار بلون أحمر غامق، يشبه متتبع تقدم أو خطة دراسية.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap\" rel=\"stylesheet\">\n";
+const HEAD="\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>كورس CEH · عادل الدرمكي</title>\n<meta name=\"claude:search\" content=\"لوحة متابعة لكورس CEH في مسار الفريق الأحمر مدته 50 ساعة: جدول الحصص بالتواريخ أسبوع شغال وأسبوع راحة، الساعات المنجزة والمتبقية، خيار محاضرة إضافية يعيد حساب تاريخ الانتهاء، وقائمة دروس المحتوى بعلامات إنجاز. تصميم عربي من اليمين لليسار بلون أحمر غامق، يشبه متتبع تقدم أو خطة دراسية.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap\" rel=\"stylesheet\">\n";
 const TOTAL=50;
 const MODS=[
 {id:'net',ar:'أساسيات الشبكات',en:'Fundamentals of Networking',h:4,l:['Application layer overview','Presentation layer overview','Session layer overview','Transport layer overview','The OSI model specifications','Overview of network topologies']},
@@ -211,14 +214,14 @@ const today=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(
 const hrs=n=>n===1?'ساعة':n===2?'ساعتين':n<=10?n+' ساعات':n+' ساعة';
 
 function plan(st,extraAll,overrides){
-  const start=toSat(parse(st));const weeks=[];let h=0,k=0;
+  const start=toSat(parse(st));const weeks=[];let h=0,k=0,ln=0;
   while(h<TOTAL&&k<80){
     const m=overrides?(S.weeks[k]||(extraAll?'x':'n')):(extraAll?'x':'n');
     const sat=add(start,14*k),sun=add(sat,1),w={k,sat,sun,m,slots:[]};
     if(m!=='off'){
       const list=[{id:'sat',d:sat,st:2,h:2},{id:'sun',d:sun,st:2,h:2}];
-      if(m==='x')list.push({id:'ext',d:sun,st:4,h:1});
-      for(const s of list){if(h>=TOTAL)break;const mk=k+'-'+(s.id==='ext'?'sun':s.id);if(overrides&&S.moves[mk])s.d=parse(S.moves[mk]);const hh=Math.min(s.h,TOTAL-h);w.slots.push(Object.assign({},s,{h:hh,from:h,to:h+hh,key:k+'-'+s.id,t:s.st+':00 – '+(s.st+hh)+':00 م'+(s.id==='ext'?' (ساعة إضافية)':'')}));h+=hh}
+      if(m==='x')list.push({id:'ext',d:add(sat,(S.xoff==null?4:S.xoff)),st:2,h:2});
+      for(const s of list){if(h>=TOTAL)break;const mk=k+'-'+s.id;if(overrides&&S.moves[mk])s.d=parse(S.moves[mk]);const hh=Math.min(s.h,TOTAL-h);w.slots.push(Object.assign({},s,{h:hh,from:h,to:h+hh,key:k+'-'+s.id,n:++ln,t:s.st+':00 – '+(s.st+hh)+':00 م'+(s.id==='ext'?' · محاضرة إضافية':'')}));h+=hh}
     }
     weeks.push(w);k++;
   }
@@ -251,9 +254,9 @@ function render(){
     const sl=w.slots.map(s=>{
       const d=!!S.done[s.key],miss=!d&&s.d<today;
       const tp=topicOf(s).map(m=>m.ar).join(' ← ');
-      return `<div class="slot${d?' done':''}${miss?' miss':''}"><button class="chk" data-k="${s.key}" aria-pressed="${d}" aria-label="تم حضور حصة ${esc(fD.format(s.d))}">${d?'✓':''}</button><div class="t"><b>${esc(fD.format(s.d))}</b><small>${s.t}${miss?' · لسه متسجلتش':''}</small><div class="topic">الموضوع: <b>${esc(tp)}</b></div>${S.notes[s.key]?`<p class="note"><b>ملاحظات:</b> ${esc(S.notes[s.key])}</p>`:''}${S.labs[s.key]&&S.labs[s.key].t?`<div class="lab${S.labs[s.key].d?' ok':''}"><button class="lchk" data-lab="${s.key}" aria-pressed="${!!S.labs[s.key].d}" aria-label="اللاب اتسلم">${S.labs[s.key].d?'✓':''}</button><span><b>لاب:</b> ${esc(S.labs[s.key].t)}${S.labs[s.key].d?' · اتسلم':''}</span></div>`:''}<details class="mv ed" data-o="e-${s.key}"><summary>${S.notes[s.key]||(S.labs[s.key]&&S.labs[s.key].t)?'تعديل الملاحظات واللاب':'إضافة ملاحظات أو لاب'}</summary><label class="fl">ملاحظات الحصة<textarea data-nt="${s.key}" rows="3" placeholder="اتشرح إيه، وإيه اللي متأجل">${esc(S.notes[s.key]||'')}</textarea></label><label class="fl">اللاب أو الواجب<input type="text" data-lb="${s.key}" value="${esc(S.labs[s.key]?S.labs[s.key].t:'')}" placeholder="مثلاً: اعمل Nmap scan على Metasploitable"></label></details>${s.id!=='ext'?`<details class="mv" data-o="d-${s.key}"><summary>${S.moves[s.key]?'موعد متغير · ':''}تغيير اليوم</summary><div class="row"><input type="date" data-mv="${s.key}" value="${iso(s.d)}" aria-label="تاريخ الحصة">${S.moves[s.key]?`<button class="btn" data-rs="${s.key}">رجوع للمعتاد</button>`:''}</div></details>`:''}</div><span class="hrs">${hrs(s.h)}</span></div>`}).join('');
+      return `<div class="slot${d?' done':''}${miss?' miss':''}"><button class="chk" data-k="${s.key}" aria-pressed="${d}" aria-label="تم حضور حصة ${esc(fD.format(s.d))}">${d?'✓':''}</button><div class="t"><span class="ln">المحاضرة ${s.n}</span><b>${esc(fD.format(s.d))}</b><small>${s.t}${miss?' · لسه متسجلتش':''}</small><div class="topic">الموضوع: <b>${esc(tp)}</b></div>${S.notes[s.key]?`<p class="note"><b>ملاحظات:</b> ${esc(S.notes[s.key])}</p>`:''}${S.labs[s.key]&&S.labs[s.key].t?`<div class="lab${S.labs[s.key].d?' ok':''}"><button class="lchk" data-lab="${s.key}" aria-pressed="${!!S.labs[s.key].d}" aria-label="اللاب اتسلم">${S.labs[s.key].d?'✓':''}</button><span><b>لاب:</b> ${esc(S.labs[s.key].t)}${S.labs[s.key].d?' · اتسلم':''}</span></div>`:''}<details class="mv ed" data-o="e-${s.key}"><summary>${S.notes[s.key]||(S.labs[s.key]&&S.labs[s.key].t)?'تعديل الملاحظات واللاب':'إضافة ملاحظات أو لاب'}</summary><label class="fl">ملاحظات الحصة<textarea data-nt="${s.key}" rows="3" placeholder="اتشرح إيه، وإيه اللي متأجل">${esc(S.notes[s.key]||'')}</textarea></label><label class="fl">اللاب أو الواجب<input type="text" data-lb="${s.key}" value="${esc(S.labs[s.key]?S.labs[s.key].t:'')}" placeholder="مثلاً: اعمل Nmap scan على Metasploitable"></label></details>${true?`<details class="mv" data-o="d-${s.key}"><summary>${S.moves[s.key]?'موعد متغير · ':''}تغيير اليوم</summary><div class="row"><input type="date" data-mv="${s.key}" value="${iso(s.d)}" aria-label="تاريخ الحصة">${S.moves[s.key]?`<button class="btn" data-rs="${s.key}">رجوع للمعتاد</button>`:''}</div></details>`:''}</div><span class="hrs">${hrs(s.h)}</span></div>`}).join('');
     const btn=(v,l)=>`<button data-w="${w.k}" data-m="${v}" aria-pressed="${w.m===v}">${l}</button>`;
-    return `<article class="wk${w.m==='off'?' off':''}${w===curW?' cur':''}"><div class="wkh"><b>أسبوع ${i+1}</b><span>${esc(fS.format(w.slots[0]?w.slots[0].d:w.sat))} – ${esc(fS.format(w.slots.length?w.slots.at(-1).d:w.sun))} · ${wh?hrs(wh):'ملغي'}</span></div><div class="seg" role="group" aria-label="نوع الأسبوع">${btn('n','4 ساعات')}${btn('x','+ ساعة إضافية')}${btn('off','إلغاء الأسبوع')}</div>${sl||'<p class="hint">الأسبوع ده ملغي، والجدول اتأجل أسبوعين.</p>'}</article>`;
+    return `<article class="wk${w.m==='off'?' off':''}${w===curW?' cur':''}"><div class="wkh"><b>أسبوع ${i+1}</b><span>${esc(fS.format(w.slots[0]?w.slots[0].d:w.sat))} – ${esc(fS.format(w.slots.length?w.slots.at(-1).d:w.sun))} · ${wh?hrs(wh):'ملغي'}</span></div><div class="seg" role="group" aria-label="نوع الأسبوع">${btn('n','4 ساعات')}${btn('x','+ محاضرة إضافية')}${btn('off','إلغاء الأسبوع')}</div>${sl||'<p class="hint">الأسبوع ده ملغي، والجدول اتأجل أسبوعين.</p>'}</article>`;
   }).join('');
 
   const modsH=MODS.map(m=>{
@@ -294,15 +297,16 @@ function render(){
 </div></header>
 <main><div class="wrap">
 <section class="next">
- <div class="box nextc">${next?`<span class="tag">${next.d.getTime()===today.getTime()?'الحصة النهارده':'الحصة الجاية'}</span><div class="when">${esc(fD.format(next.d))}</div><div>${next.t} · ${hrs(next.h)}</div><p class="topic" style="font-size:15px;margin:10px 0 0">الموضوع المخطط: <b>${esc(topicOf(next).map(m=>m.ar+' ('+m.en+')').join(' ثم '))}</b></p>${topicOf(next).map(m=>{const n=m.l.filter((_,i)=>S.les[m.id+'-'+i]).length;const nx=m.l.find((_,i)=>!S.les[m.id+'-'+i]);return `<div class="cm"><div class="row" style="justify-content:space-between"><span>${m.ar}</span><span class="mp">${n} / ${m.l.length} درس</span></div><div class="mbar"><i style="width:${Math.round(n/m.l.length*100)}%"></i></div>${nx?`<p class="hint">الدرس الجاي: <span dir="ltr">${esc(nx)}</span></p>`:''}</div>`}).join('')}`:`<span class="tag">مبروك</span><div class="when">الكورس خلص 🎉</div><div>كل الحصص اتسجلت.</div>`}</div>
+ <div class="box nextc">${next?`<span class="tag">${next.d.getTime()===today.getTime()?'محاضرة النهارده':'المحاضرة الجاية'} · رقم ${next.n} من ${slots.length}</span><div class="when">${esc(fD.format(next.d))}</div><div>${next.t} · ${hrs(next.h)}</div><p class="topic" style="font-size:15px;margin:10px 0 0">الموضوع المخطط: <b>${esc(topicOf(next).map(m=>m.ar+' ('+m.en+')').join(' ثم '))}</b></p>${topicOf(next).map(m=>{const n=m.l.filter((_,i)=>S.les[m.id+'-'+i]).length;const nx=m.l.find((_,i)=>!S.les[m.id+'-'+i]);return `<div class="cm"><div class="row" style="justify-content:space-between"><span>${m.ar}</span><span class="mp">${n} / ${m.l.length} درس</span></div><div class="mbar"><i style="width:${Math.round(n/m.l.length*100)}%"></i></div>${nx?`<p class="hint">الدرس الجاي: <span dir="ltr">${esc(nx)}</span></p>`:''}</div>`}).join('')}`:`<span class="tag">مبروك</span><div class="when">الكورس خلص 🎉</div><div>كل الحصص اتسجلت.</div>`}</div>
  <div class="box set">
   <label for="st">بداية الكورس (سبت أول أسبوع)</label>
   <input type="date" id="st" value="${esc(S.start)}">
   <p class="hint">لو اخترت يوم غير السبت، الجدول بيبدأ من سبت نفس الأسبوع.</p>
   <label for="nm" style="margin-top:12px">اسم الطالب</label>
   <input type="text" id="nm" value="${esc(S.student)}" placeholder="اكتب اسم الطالب" maxlength="60">
-  <label class="sw"><input type="checkbox" id="ex"${S.extra?' checked':''}> <span>ساعة إضافية في كل أسبوع شغال (الأحد 4 لـ 5)</span></label>
-  <div class="cmp"><div class="${S.extra?'':'cur'}">من غير ساعة إضافية<b>${esc(fY.format(pN.end))}</b></div><div class="${S.extra?'cur':''}">بساعة إضافية كل أسبوع<b>${esc(fY.format(pX.end))}</b></div></div>
+  <label class="sw"><input type="checkbox" id="ex"${S.extra?' checked':''}> <span>محاضرة إضافية (ساعتين) في كل أسبوع شغال</span></label>
+  <label for="xd" style="margin-top:10px">يوم المحاضرة الإضافية (2 لـ 4)</label><select id="xd" class="sel">${[[2,'الاثنين'],[3,'الثلاثاء'],[4,'الأربعاء'],[5,'الخميس'],[6,'الجمعة']].map(([v,l])=>`<option value="${v}"${(S.xoff==null?4:S.xoff)===v?' selected':''}>${l}</option>`).join('')}</select>
+  <div class="cmp"><div class="${S.extra?'':'cur'}">من غير محاضرات إضافية<b>${esc(fY.format(pN.end))}</b></div><div class="${S.extra?'cur':''}">بمحاضرة إضافية كل أسبوع<b>${esc(fY.format(pX.end))}</b></div></div>
  </div>
 </section>
 <section>
@@ -330,7 +334,7 @@ function render(){
  <div class="mods">${modsH}</div>
 </section>
 </div></main>
-<footer><div class="wrap">المواعيد بتوقيت دبي. الحصة العادية ساعتين، والساعة الإضافية بعد حصة الأحد مباشرة. الأسبوع الملغي بيأجل باقي الجدول أسبوعين عشان نفضل على نظام أسبوع آه وأسبوع لأ.</div></footer>`;
+<footer><div class="wrap">المواعيد بتوقيت دبي. كل محاضرة ساعتين من 2 لـ 4، والمحاضرة الإضافية بتكون في يوم تاني في نفس الأسبوع. الأسبوع الملغي بيأجل باقي الجدول أسبوعين عشان نفضل على نظام أسبوع آه وأسبوع لأ.</div></footer>`;
   document.body.classList.toggle('ro',ro);
 }
 
@@ -371,6 +375,7 @@ document.addEventListener('change',e=>{
   else if(t.dataset.l){const v=t.dataset.l;change(()=>{if(t.checked)S.les[v]=1;else delete S.les[v]})}
   else if(t.id==='st'&&t.value)change(()=>{S.start=t.value});
   else if(t.id==='ex')change(()=>{S.extra=t.checked;for(const k in S.weeks)if(S.weeks[k]===(S.extra?'x':'n'))delete S.weeks[k]});
+  else if(t.id==='xd')change(()=>{S.xoff=+t.value});
   else if(t.id==='nm')change(()=>{S.student=t.value.trim()});
 });
 const openSet=new Set();
