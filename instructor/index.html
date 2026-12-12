@@ -221,7 +221,7 @@ function render(){
 ${loadErr?`<p class="msg">${esc(loadErr)}</p>`:''}
 <table class="tbl"><thead><tr><th>الطالب</th><th>التقدم</th><th>الساعات</th><th>الحصة الجاية</th><th>الانتهاء المتوقع</th><th>المدفوع (درهم)</th><th>الدفعة الجاية</th><th>اللينك</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لسه مفيش طلاب.</td></tr>'}</tbody></table>
 </section>
-<section><h2>إضافة طالب جديد</h2><p class="lead">بيتعمله داش بورد ولينك خاص بنفس شكل عادل، والجدول بيبدأ بساعة إضافية كل أسبوع شغال. أي حاجة تانية تقدر تعدّلها من الداش بورد بتاعه.</p>
+<section><h2>إضافة طالب جديد</h2><p class="lead">بيتعمله داش بورد ولينك خاص بنفس شكل عادل، والمحاضرات الإضافية اختيارية تضيفها من الداش بورد بتاعه. أي حاجة تانية تقدر تعدّلها من الداش بورد بتاعه.</p>
 <form class="box" id="af"><div class="add">
  <label>اسم الطالب<input id="an" required maxlength="60" placeholder="مثلاً: أحمد سمير"></label>
  <label>اسم اللينك (حروف إنجليزي)<input id="ai" required pattern="[a-z0-9-]{2,30}" placeholder="ahmed" dir="ltr"></label>
@@ -245,7 +245,7 @@ document.addEventListener('submit',async e=>{
   if(first>total){msg='الدفعة الأولى أكبر من السعر.';render();return}
   const rest=k?Math.round((total-first)/k):0;const amts=[first,...Array.from({length:k},(_,i)=>i<k-1?rest:total-first-rest*(k-1))];
   const at=amts.map((_,i)=>Math.round(50*i/(k+1)*10)/10);
-  const st={start,extra:true,student:name,weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{},pay:{},fee:{orig:Math.max(orig,total),total,amts,at}};
+  const st={start,extra:false,student:name,weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{},pay:{},fee:{orig:Math.max(orig,total),total,amts,at}};
   busy=true;msg='';render();
   try{
     const page=await (await fetch(SITE+'adel/index.html',{cache:'no-store'})).text();
