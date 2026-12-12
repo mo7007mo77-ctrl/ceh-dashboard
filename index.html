@@ -84,7 +84,7 @@ h2{font-size:28px;line-height:1.3;margin:0 0 6px;padding-bottom:8px;border-botto
 .slot{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--hair)}
 .chk{width:44px;height:44px;flex:none;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--bg)}
 .slot.done .chk{background:var(--ink);border-color:var(--ink)}
-.slot.done .t b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.slot.done .t>b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
 .slot.miss .chk{border-color:var(--red);border-style:dashed}
 .slot .t{flex:1;line-height:1.35}
 .slot .t b{display:block;font-size:15px}
@@ -95,6 +95,19 @@ h2{font-size:28px;line-height:1.3;margin:0 0 6px;padding-bottom:8px;border-botto
 .gate{margin-top:14px;background:#111;border:0;padding:14px;display:grid;gap:8px}.gate input{min-height:44px;padding:8px 12px;border:1.5px solid #fff;background:#000;color:#fff;font-size:16px;direction:ltr}.gate p{margin:0;font-size:13px;color:#ddd}.hb{min-height:36px;padding:4px 14px;border:1.5px solid #fff;background:#111;color:#fff;font-size:13px;font-weight:700}
 .topic b{color:var(--ink);font-weight:500}
 .mods{display:grid;gap:12px}
+.note{margin:6px 0 0;font-size:14px;line-height:1.5;white-space:pre-line}.note b{font-weight:700}
+.lab{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}.lab b{color:var(--red2)}
+.lchk{width:32px;height:32px;flex:none;border:2px solid var(--red);background:var(--card);color:#fff;font-weight:700}
+.lab.ok .lchk{background:var(--red)}
+.fl{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.fl textarea,.fl input{display:block;width:100%;margin-top:4px;padding:8px;border:1.5px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink)}
+.quiz{display:grid;gap:0;border-top:1.5px solid var(--line)}
+.qr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em 6.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}
+.qn{font-weight:500}.qv{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;text-align:end}
+.qb{height:14px;background:var(--hair)}.qb i{display:block;height:100%;background:var(--red)}
+.qr input{min-height:40px;width:100%;padding:4px 8px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink)}
+.big{font-family:"Noto Kufi Arabic",sans-serif;font-size:22px;color:var(--red2)}
+@media(max-width:600px){.qr{grid-template-columns:minmax(0,1fr) 4em;}.qb{grid-column:1/-1;grid-row:2}.qr input{grid-column:1/-1}}
 details.mod{background:var(--card);border:1.5px solid var(--line)}
 details.mod summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
 details.mod summary::-webkit-details-marker{display:none}
@@ -112,15 +125,15 @@ details.mod summary::-webkit-details-marker{display:none}
 .btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
 .btn:disabled{opacity:.45;cursor:default}
 footer{border-top:3px solid var(--ink);padding:20px 0 40px;color:var(--mute);font-size:14px}
-.ro button.chk,.ro .seg button,.ro .lessons input,.ro .set input{pointer-events:none}
-.ro .seg,.ro .tools,.ro .mv,.ro .set .sw input,.ro .set .hint{display:none}
+.ro button.chk,.ro .lchk,.ro .seg button,.ro .lessons input,.ro .set input{pointer-events:none}
+.ro .seg,.ro .tools,.ro .mv,.ro .qr input,.ro .set .sw input,.ro .set .hint{display:none}
 @media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"><header><div class="wrap"><h1>متابعة كورس CEH</h1><p class="sub">جاري التحميل…</p></div></header></div>
-<script type="application/json" id="state">{"start":"2026-12-12","extra":false,"student":"عادل الدرمكي","weeks":{},"done":{},"les":{},"moves":{"0-sat":"2026-12-15","0-sun":"2026-12-16"}}</script>
+<script type="application/json" id="state">{"start":"2026-12-12","extra":false,"student":"عادل الدرمكي","weeks":{},"done":{},"les":{},"moves":{"0-sat":"2026-12-15","0-sun":"2026-12-16"},"notes":{},"labs":{},"quiz":{}}</script>
 <script id="main">{
 const SRC=document.getElementById('main').textContent;
 const CSS=document.getElementById('css').textContent;
@@ -139,7 +152,7 @@ const MODS=[
 let acc=0;for(const m of MODS){m.from=acc;acc+=m.h;m.to=acc}
 
 let S;try{S=JSON.parse(document.getElementById('state').textContent)}catch(e){S={}}
-S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{}},S);
+S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{}},S);
 let mode='init',ro=false,timer=null,undo=[];
 const LS='ceh-dash-v1';
 
@@ -195,7 +208,7 @@ function render(){
     const sl=w.slots.map(s=>{
       const d=!!S.done[s.key],miss=!d&&s.d<today;
       const tp=topicOf(s).map(m=>m.ar).join(' ← ');
-      return `<div class="slot${d?' done':''}${miss?' miss':''}"><button class="chk" data-k="${s.key}" aria-pressed="${d}" aria-label="تم حضور حصة ${esc(fD.format(s.d))}">${d?'✓':''}</button><div class="t"><b>${esc(fD.format(s.d))}</b><small>${s.t}${miss?' · لسه متسجلتش':''}</small><div class="topic">الموضوع: <b>${esc(tp)}</b></div>${s.id!=='ext'?`<details class="mv"><summary>${S.moves[s.key]?'موعد متغير · ':''}تغيير اليوم</summary><div class="row"><input type="date" data-mv="${s.key}" value="${iso(s.d)}" aria-label="تاريخ الحصة">${S.moves[s.key]?`<button class="btn" data-rs="${s.key}">رجوع للمعتاد</button>`:''}</div></details>`:''}</div><span class="hrs">${hrs(s.h)}</span></div>`}).join('');
+      return `<div class="slot${d?' done':''}${miss?' miss':''}"><button class="chk" data-k="${s.key}" aria-pressed="${d}" aria-label="تم حضور حصة ${esc(fD.format(s.d))}">${d?'✓':''}</button><div class="t"><b>${esc(fD.format(s.d))}</b><small>${s.t}${miss?' · لسه متسجلتش':''}</small><div class="topic">الموضوع: <b>${esc(tp)}</b></div>${S.notes[s.key]?`<p class="note"><b>ملاحظات:</b> ${esc(S.notes[s.key])}</p>`:''}${S.labs[s.key]&&S.labs[s.key].t?`<div class="lab${S.labs[s.key].d?' ok':''}"><button class="lchk" data-lab="${s.key}" aria-pressed="${!!S.labs[s.key].d}" aria-label="اللاب اتسلم">${S.labs[s.key].d?'✓':''}</button><span><b>لاب:</b> ${esc(S.labs[s.key].t)}${S.labs[s.key].d?' · اتسلم':''}</span></div>`:''}<details class="mv ed" data-o="e-${s.key}"><summary>${S.notes[s.key]||(S.labs[s.key]&&S.labs[s.key].t)?'تعديل الملاحظات واللاب':'إضافة ملاحظات أو لاب'}</summary><label class="fl">ملاحظات الحصة<textarea data-nt="${s.key}" rows="3" placeholder="اتشرح إيه، وإيه اللي متأجل">${esc(S.notes[s.key]||'')}</textarea></label><label class="fl">اللاب أو الواجب<input type="text" data-lb="${s.key}" value="${esc(S.labs[s.key]?S.labs[s.key].t:'')}" placeholder="مثلاً: اعمل Nmap scan على Metasploitable"></label></details>${s.id!=='ext'?`<details class="mv" data-o="d-${s.key}"><summary>${S.moves[s.key]?'موعد متغير · ':''}تغيير اليوم</summary><div class="row"><input type="date" data-mv="${s.key}" value="${iso(s.d)}" aria-label="تاريخ الحصة">${S.moves[s.key]?`<button class="btn" data-rs="${s.key}">رجوع للمعتاد</button>`:''}</div></details>`:''}</div><span class="hrs">${hrs(s.h)}</span></div>`}).join('');
     const btn=(v,l)=>`<button data-w="${w.k}" data-m="${v}" aria-pressed="${w.m===v}">${l}</button>`;
     return `<article class="wk${w.m==='off'?' off':''}${w===curW?' cur':''}"><div class="wkh"><b>أسبوع ${i+1}</b><span>${esc(fS.format(w.slots[0]?w.slots[0].d:w.sat))} – ${esc(fS.format(w.slots.length?w.slots.at(-1).d:w.sun))} · ${wh?hrs(wh):'ملغي'}</span></div><div class="seg" role="group" aria-label="نوع الأسبوع">${btn('n','4 ساعات')}${btn('x','+ ساعة إضافية')}${btn('off','إلغاء الأسبوع')}</div>${sl||'<p class="hint">الأسبوع ده ملغي، والجدول اتأجل أسبوعين.</p>'}</article>`;
   }).join('');
@@ -203,8 +216,11 @@ function render(){
   const modsH=MODS.map(m=>{
     const n=m.l.filter((_,i)=>S.les[m.id+'-'+i]).length,p=Math.round(n/m.l.length*100);
     const li=m.l.map((t,i)=>{const k=m.id+'-'+i,c=!!S.les[k];return `<li><label><input type="checkbox" data-l="${k}"${c?' checked':''}><span class="${c?'dn':''}">${i+1}. ${esc(t)}</span></label></li>`}).join('');
-    return `<details class="mod"><summary><div class="mt"><b>${m.ar}</b><span>${m.en} · ${hrs(m.h)}</span></div><div class="mp">${n} / ${m.l.length}</div><div class="mbar"><i class="${p===100?'full':''}" style="width:${p}%"></i></div></summary><ul class="lessons">${li}</ul></details>`}).join('');
+    return `<details class="mod" data-o="m-${m.id}"><summary><div class="mt"><b>${m.ar}</b><span>${m.en} · ${hrs(m.h)}</span></div><div class="mp">${n} / ${m.l.length}</div><div class="mbar"><i class="${p===100?'full':''}" style="width:${p}%"></i></div></summary><ul class="lessons">${li}</ul></details>`}).join('');
 
+  const qs=MODS.filter(m=>S.quiz[m.id]!=null),avg=qs.length?Math.round(qs.reduce((a,m)=>a+S.quiz[m.id],0)/qs.length):null;
+  const labAll=slots.filter(s=>S.labs[s.key]&&S.labs[s.key].t),labOk=labAll.filter(s=>S.labs[s.key].d).length;
+  const quizH=MODS.map(m=>{const q=S.quiz[m.id];return `<div class="qr"><span class="qn">${m.ar}</span><div class="qb"><i style="width:${q==null?0:q}%"></i></div><span class="qv">${q==null?'—':q+'%'}</span><input type="number" min="0" max="100" inputmode="numeric" data-qz="${m.id}" value="${q==null?'':q}" aria-label="درجة كويز ${m.ar}" placeholder="الدرجة"></div>`}).join('');
   const saveTxt=mode==='gh'?(tok?(timer?'جاري الحفظ على GitHub…':ghErr||'وضع المدرب · محفوظ ومتزامن'):'عرض فقط · بيتحدث لوحده'):ro?'عرض فقط':mode==='shared'?(timer?'جاري الحفظ…':'التقدم محفوظ ومتزامن'):mode==='local'?'محفوظ على الجهاز ده بس':'';
   document.getElementById('app').innerHTML=`
 <header><div class="wrap">
@@ -218,7 +234,7 @@ function render(){
   <div class="kpi"><small>الانتهاء المتوقع</small><strong style="font-size:clamp(18px,2.4vw,24px)">${esc(fY.format(P.end))}</strong></div>
  </div>
  <div class="bar" role="img" aria-label="التقدم ${pct}%"><i style="width:${pct}%"></i></div>
- <div class="barlab"><span>${pct}% من الكورس</span><span>${lesD} من ${lesT} درس اتشرح</span></div>
+ <div class="barlab"><span>${pct}% من الكورس</span><span>${lesD} من ${lesT} درس اتشرح${labAll.length?` · ${labOk} من ${labAll.length} لاب اتسلم`:''}</span></div>
  <div class="strip" aria-hidden="true">${strip}</div>
  <div class="legend"><span style="--c:#111">ساعات اتعملت</span><span style="--c:#fff">أسبوع شغال</span><span style="--c:repeating-linear-gradient(135deg,#fff 0 2px,transparent 2px 5px)">أسبوع راحة</span></div>
 </div></header>
@@ -240,6 +256,11 @@ function render(){
  <p class="lead">علّم ✓ على كل حصة بعد ما تخلص. وتقدر تزود ساعة أو تلغي أسبوع معين، والجدول وتاريخ الانتهاء بيتحسبوا تاني لوحدهم.</p>
  <div class="tools"><button class="btn" id="undo"${undo.length?'':' disabled'}>تراجع عن آخر تعديل</button></div>
  <div class="weeks">${weeksH}</div>
+</section>
+<section>
+ <h2>درجات الكويزات</h2>
+ <p class="lead">${avg==null?'كويز في آخر كل محور، والدرجة من 100. لسه مفيش درجات.':`المتوسط <b class="big">${avg}%</b> في ${qs.length} من ${MODS.length} كويز.`}</p>
+ <div class="quiz">${quizH}</div>
 </section>
 <section>
  <h2>محتوى الكورس</h2>
@@ -274,20 +295,24 @@ document.addEventListener('click',e=>{
   if(ro)return;
   const k=e.target.closest('[data-k]');if(k){change(()=>{const v=k.dataset.k;if(S.done[v])delete S.done[v];else S.done[v]=1});return}
   const w=e.target.closest('[data-w]');if(w){change(()=>{const m=w.dataset.m,def=S.extra?'x':'n';if(m===def)delete S.weeks[w.dataset.w];else S.weeks[w.dataset.w]=m});return}
+  const lb=e.target.closest('[data-lab]');if(lb){change(()=>{const x=S.labs[lb.dataset.lab];if(x)x.d=x.d?0:1});return}
   const rs=e.target.closest('[data-rs]');if(rs){change(()=>{delete S.moves[rs.dataset.rs]});return}
   if(e.target.id==='undo'&&undo.length){S=JSON.parse(undo.pop());render();save()}
 });
 document.addEventListener('change',e=>{
   if(ro)return;const t=e.target;
-  if(t.dataset.mv&&t.value){const v=t.dataset.mv;change(()=>{S.moves[v]=t.value})}
+  if(t.dataset.nt){const v=t.dataset.nt,x=t.value.trim();change(()=>{if(x)S.notes[v]=x;else delete S.notes[v]})}
+  else if(t.dataset.lb){const v=t.dataset.lb,x=t.value.trim();change(()=>{if(x)S.labs[v]={t:x,d:S.labs[v]?S.labs[v].d:0};else delete S.labs[v]})}
+  else if(t.dataset.qz){const v=t.dataset.qz,x=t.value.trim();change(()=>{if(x==='')delete S.quiz[v];else S.quiz[v]=Math.max(0,Math.min(100,Math.round(+x)||0))})}
+  else if(t.dataset.mv&&t.value){const v=t.dataset.mv;change(()=>{S.moves[v]=t.value})}
   else if(t.dataset.l){const v=t.dataset.l;change(()=>{if(t.checked)S.les[v]=1;else delete S.les[v]})}
   else if(t.id==='st'&&t.value)change(()=>{S.start=t.value});
   else if(t.id==='ex')change(()=>{S.extra=t.checked;for(const k in S.weeks)if(S.weeks[k]===(S.extra?'x':'n'))delete S.weeks[k]});
   else if(t.id==='nm')change(()=>{S.student=t.value.trim()});
 });
-document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.mod')){const o=[...document.querySelectorAll('details.mod')].map(d=>d.open);openState=o}},true);
-let openState=null;
-const _r=render;render=function(){const o=openState;_r();if(o)document.querySelectorAll('details.mod').forEach((d,i)=>d.open=!!o[i])};
+const openSet=new Set();
+document.addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.o;if(o){if(e.target.open)openSet.add(o);else openSet.delete(o)}},true);
+const _r=render;render=function(){_r();document.querySelectorAll('details[data-o]').forEach(d=>{if(openSet.has(d.dataset.o))d.open=true})};
 
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='gf')return;e.preventDefault();
@@ -321,7 +346,7 @@ async function ghPut(retry){
 render();
 (async()=>{
   if(GH){mode='gh';try{tok=localStorage.getItem(TK)}catch(e){}ro=!tok;
-    const pull=async()=>{if(timer)return;try{const d=await ghGet();if(d){S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{}},d);render()}}catch(e){}};
+    const pull=async()=>{if(timer)return;try{const d=await ghGet();if(d){S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{}},d);render()}}catch(e){}};
     await pull();render();setInterval(()=>{if(!tok&&!document.hidden)pull()},90000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tok)pull()});
     return}
