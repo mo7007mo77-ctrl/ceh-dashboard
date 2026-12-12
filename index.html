@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة كورس CEH</title>
+<meta name="claude:search" content="لوحة متابعة لكورس CEH في مسار الفريق الأحمر مدته 50 ساعة: جدول الحصص بالتواريخ أسبوع شغال وأسبوع راحة، الساعات المنجزة والمتبقية، خيار ساعة إضافية يعيد حساب تاريخ الانتهاء، وقائمة دروس المحتوى بعلامات إنجاز. تصميم عربي من اليمين لليسار بلون أحمر غامق، يشبه متتبع تقدم أو خطة دراسية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="css">
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120a0c);--ink:light-dark(#1a0f11,#f3eced);--mute:light-dark(#6d5f62,#a8999c);
+--line:light-dark(#ecdfe1,#2e1e22);--card:light-dark(#fbf6f6,#1b1114);--red:#d62839;--red2:light-dark(#a51d2b,#ff5a68);
+--hero:#1c0b0f;--heroInk:#fbeff0;--ok:light-dark(#1f7a4d,#4cc38a);--soft:light-dark(#fbe7e9,#3a1419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:var(--heroInk);padding:28px 0 30px;background-image:radial-gradient(circle at 10% 0%,#5a1220 0,transparent 55%)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-size:14px;color:#e7b9bf}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:6px 0 4px;font-weight:700}
+.sub{color:#dcc3c7;margin:0}
+.sub b{color:#fff}
+.save{font-size:13px;padding:6px 12px;border-radius:99px;background:#ffffff14;color:#f0d8db}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 18px}
+.kpi{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:14px 16px}
+.kpi small{display:block;color:#dcb9be;font-size:13px}
+.kpi strong{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:700}
+.kpi strong span{font-size:15px;font-weight:500;color:#dcb9be}
+.bar{height:16px;border-radius:99px;background:#ffffff1c;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--red);transition:width .5s}
+.barlab{display:flex;justify-content:space-between;font-size:13px;color:#dcb9be;margin-top:6px}
+.strip{display:flex;gap:4px;margin-top:22px;align-items:end}
+.strip div{flex:1;height:30px;border-radius:5px;background:repeating-linear-gradient(135deg,#ffffff10 0 4px,transparent 4px 8px);position:relative}
+.strip .on{background:#ffffff26;height:44px}
+.strip .on.x{height:52px}
+.strip .on.part{background:linear-gradient(to top,var(--red) var(--p),#ffffff26 var(--p))}
+.strip .on.full{background:var(--red)}
+.strip .off2{background:none;border:1px dashed #ffffff40}
+.strip .now::after{content:"";position:absolute;inset:-4px;border:2px solid #fff;border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#dcb9be;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+main{padding:28px 0 40px}
+section{margin-bottom:38px}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.next{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.nextc{border-inline-start:6px solid var(--red)}
+.nextc .when{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.25;margin:4px 0}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--red2);font-weight:500}
+.set label{display:block;font-weight:500;margin-bottom:6px}
+.set input[type=date],.set input[type=text]{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:14px;cursor:pointer}
+.sw input{appearance:none;width:50px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:.2s}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
+.sw input:checked{background:var(--red)}
+.sw input:checked::after{inset-inline-start:25px}
+.cmp{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cmp div{flex:1 1 140px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.cmp b{display:block;font-size:17px}
+.cmp .cur{border-color:var(--red)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.wk.off{opacity:.65}
+.wk.cur{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.wkh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.wkh b{font-size:18px}
+.wkh span{font-size:13px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:40px;border:0;background:var(--bg);font-size:14px;padding:4px 6px}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:500}
+.slot{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.chk{width:44px;height:44px;flex:none;border-radius:10px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px;color:#fff}
+.slot.done .chk{background:var(--ok);border-color:var(--ok)}
+.slot.miss .chk{border-color:var(--red)}
+.slot .t{flex:1;line-height:1.35}
+.slot .t b{display:block;font-size:15px}
+.slot .t small{color:var(--mute);font-size:13px}
+.slot .hrs{font-size:13px;color:var(--mute);white-space:nowrap}
+.topic{font-size:13px;color:var(--mute)}
+.mv{margin-top:4px;font-size:13px}.mv summary{cursor:pointer;color:var(--red2);min-height:28px;display:inline-flex;align-items:center}.mv input{min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}.mv .btn{min-height:40px;padding:4px 10px;font-size:13px}
+.gate{margin-top:14px;background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;padding:14px;display:grid;gap:8px}.gate input{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #ffffff40;background:#0006;color:#fff;font-size:16px;direction:ltr}.gate p{margin:0;font-size:13px;color:#e7c9cd}.hb{min-height:36px;padding:4px 14px;border-radius:99px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:13px}
+.topic b{color:var(--ink);font-weight:500}
+.mods{display:grid;gap:12px}
+details.mod{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.mod summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+details.mod summary::-webkit-details-marker{display:none}
+.mt b{font-size:17px}.mt span{color:var(--mute);font-size:14px;margin-inline-start:6px}
+.mp{font-size:14px;color:var(--mute);white-space:nowrap}
+.mbar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--red)}
+.mbar i.full{background:var(--ok)}
+.lessons{direction:ltr;list-style:none;margin:0;padding:0 10px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px}
+.lessons label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:8px;cursor:pointer;direction:ltr;text-align:left}
+.lessons label:hover{background:var(--bg)}
+.lessons input{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.lessons .dn{color:var(--mute);text-decoration:line-through}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
+.ro button.chk,.ro .seg button,.ro .lessons input,.ro .set input{pointer-events:none}
+.ro .seg,.ro .tools,.ro .mv,.ro .set .sw input,.ro .set .hint{display:none}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><header><div class="wrap"><h1>متابعة كورس CEH</h1><p class="sub">جاري التحميل…</p></div></header></div>
+<script type="application/json" id="state">{"start":"2026-12-12","extra":false,"student":"","weeks":{},"done":{},"les":{},"moves":{"0-sat":"2026-12-15","0-sun":"2026-12-16"}}</script>
+<script id="main">{
+const SRC=document.getElementById('main').textContent;
+const CSS=document.getElementById('css').textContent;
+const HEAD="\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>متابعة كورس CEH</title>\n<meta name=\"claude:search\" content=\"لوحة متابعة لكورس CEH في مسار الفريق الأحمر مدته 50 ساعة: جدول الحصص بالتواريخ أسبوع شغال وأسبوع راحة، الساعات المنجزة والمتبقية، خيار ساعة إضافية يعيد حساب تاريخ الانتهاء، وقائمة دروس المحتوى بعلامات إنجاز. تصميم عربي من اليمين لليسار بلون أحمر غامق، يشبه متتبع تقدم أو خطة دراسية.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap\" rel=\"stylesheet\">\n";
+const TOTAL=50;
+const MODS=[
+{id:'net',ar:'أساسيات الشبكات',en:'Fundamentals of Networking',h:4,l:['Application layer overview','Presentation layer overview','Session layer overview','Transport layer overview','The OSI model specifications','Overview of network topologies']},
+{id:'kali',ar:'نظام Kali Linux',en:'Kali Linux',h:8,l:['Linux Command Line','The Linux Filesystem','Changing Directories','Learning About Commands: The Man Pages','User Privileges','Adding a User','Adding a User to the sudoers File','Switching Users and Using sudo','Creating a New File or Directory','Copying, Moving, and Removing Files','Adding Text to a File','Appending Text to a File','File Permissions','Editing Files','Searching for Text','Editing a File with vi','Data Manipulation','Using grep','Managing Installed Packages','Processes and Services','Managing Networking','Setting a Static IP Address','Viewing Network Connections','Check to See If a Port Is Listening','Opening a Command Shell Listener','Pushing a Command Shell Back to a Listener']},
+{id:'info',ar:'جمع المعلومات',en:'Information Gathering',h:8,l:['Open-Source Intelligence Gathering','Crunchbase','Discovering Email Pattern','Whois Lookups','DNS Reconnaissance','Port Scanning','Manual Port Scanning','Port Scanning with Nmap','Vulnerability Assessment','OS Fingerprinting with Nmap','Mapping a Network','Ping Sweeping','fping','Nmap Ping Scan','TCP Connect Scan','TCP SYN Scan','Version Detection Scan with Nmap','Spotting a Firewall','Capture the Flag (CTF) Practice']},
+{id:'cap',ar:'التقاط حركة البيانات',en:'Capturing Traffic',h:6,l:['Networking for Capturing Traffic','Using Wireshark','Network Traffic Analysis with Wireshark','Capturing Traffic','Filtering Traffic','Following a TCP Stream','Dissecting Packets','ARP Cache Poisoning','ARP Basics','IP Forwarding','ARP Cache Poisoning with Arpspoof','Impersonating the Default Gateway with ARP Poisoning','Man in The Middle Attack']},
+{id:'av',ar:'تجاوز برامج مكافحة الفيروسات',en:'Bypassing Antivirus Applications',h:4,l:['Trojans','Msfvenom','How Antivirus Applications Work','Microsoft Security Essentials','VirusTotal','Getting Past an Antivirus Program']},
+{id:'msf',ar:'إطار عمل Metasploit',en:'Metasploit Framework',h:8,l:['Starting Metasploit','Finding Metasploit Modules','The Module Database','Setting Module Options','RHOST','RPORT','Exploit Target','Payloads (or Shellcode)','Finding Compatible Payloads','Types of Shells','Bind Shells','Reverse Shells','Setting a Payload Manually','Getting Help','Showing Options','Payloads','Creating Standalone Payloads with Msfvenom','Choosing a Payload','Setting Options','Choosing an Output Format','Serving Payloads','Using the Multi/Handler Module','Using an Auxiliary Module']},
+{id:'web',ar:'اختبار تطبيقات الويب',en:'Web Application Testing',h:8,l:['Introduction','Web Server Fingerprinting','HTTP Verbs','Directories and Files','Dictionary-based Enumeration','HTTP Protocol','Burp Suite basics','HTTP Protocol Basics','Cookies','Sessions','Same Origin Policy','Subdomain Enumeration','Enumeration','Google Hacking','Cross Site Scripting (XSS)','Reflected XSS Attacks','Persistent XSS Attacks','Cookie Stealing via XSS']},
+{id:'prog',ar:'البرمجة',en:'Programming',h:2,l:['Bash Scripting','A Simple Bash Script','Running Our Script']},
+{id:'cry',ar:'التشفير والـ VPN',en:'Cryptography and VPNs',h:2,l:['Cryptography and VPNs','Binary Arithmetic Basics','Converting from and to Binary']}];
+let acc=0;for(const m of MODS){m.from=acc;acc+=m.h;m.to=acc}
+
+let S;try{S=JSON.parse(document.getElementById('state').textContent)}catch(e){S={}}
+S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{}},S);
+let mode='init',ro=false,timer=null,undo=[];
+const LS='ceh-dash-v1';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const toSat=d=>add(d,-((d.getDay()+1)%7));
+const fD=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+const fS=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
+const fY=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const today=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const hrs=n=>n===1?'ساعة':n===2?'ساعتين':n<=10?n+' ساعات':n+' ساعة';
+
+function plan(st,extraAll,overrides){
+  const start=toSat(parse(st));const weeks=[];let h=0,k=0;
+  while(h<TOTAL&&k<80){
+    const m=overrides?(S.weeks[k]||(extraAll?'x':'n')):(extraAll?'x':'n');
+    const sat=add(start,14*k),sun=add(sat,1),w={k,sat,sun,m,slots:[]};
+    if(m!=='off'){
+      const list=[{id:'sat',d:sat,st:2,h:2},{id:'sun',d:sun,st:2,h:2}];
+      if(m==='x')list.push({id:'ext',d:sun,st:4,h:1});
+      for(const s of list){if(h>=TOTAL)break;const mk=k+'-'+(s.id==='ext'?'sun':s.id);if(overrides&&S.moves[mk])s.d=parse(S.moves[mk]);const hh=Math.min(s.h,TOTAL-h);w.slots.push(Object.assign({},s,{h:hh,from:h,to:h+hh,key:k+'-'+s.id,t:s.st+':00 – '+(s.st+hh)+':00 م'+(s.id==='ext'?' (ساعة إضافية)':'')}));h+=hh}
+    }
+    weeks.push(w);k++;
+  }
+  const last=weeks.at(-1),ls=last.slots.at(-1);
+  return {start,weeks,end:ls?ls.d:last.sat};
+}
+const topicOf=s=>MODS.filter(m=>m.from<s.to&&m.to>s.from);
+
+function render(){
+  const P=plan(S.start,S.extra,true);
+  const slots=P.weeks.flatMap(w=>w.slots);
+  const done=slots.filter(s=>S.done[s.key]).reduce((a,s)=>a+s.h,0);
+  const doneN=slots.filter(s=>S.done[s.key]).length;
+  const next=slots.find(s=>!S.done[s.key]&&s.d>=today);
+  const curW=next?P.weeks.find(w=>w.slots.includes(next)):null;
+  const lesT=MODS.reduce((a,m)=>a+m.l.length,0),lesD=Object.keys(S.les).filter(k=>S.les[k]).length;
+  const pN=plan(S.start,false,false),pX=plan(S.start,true,false);
+  const pct=Math.round(done/TOTAL*100);
+
+  let strip='';
+  P.weeks.forEach((w,i)=>{
+    if(i)strip+='<div title="أسبوع راحة"></div>';
+    const wh=w.slots.reduce((a,s)=>a+s.h,0),wd=w.slots.filter(s=>S.done[s.key]).reduce((a,s)=>a+s.h,0);
+    const cls=w.m==='off'?'off2':'on'+(w.m==='x'?' x':'')+(wh&&wd>=wh?' full':wd?' part':'')+(w===curW?' now':'');
+    strip+=`<div class="${cls}" style="--p:${wh?Math.round(wd/wh*100):0}%" title="${esc(fS.format(w.sat))}"></div>`;
+  });
+
+  const weeksH=P.weeks.map((w,i)=>{
+    const wh=w.slots.reduce((a,s)=>a+s.h,0);
+    const sl=w.slots.map(s=>{
+      const d=!!S.done[s.key],miss=!d&&s.d<today;
+      const tp=topicOf(s).map(m=>m.ar).join(' ← ');
+      return `<div class="slot${d?' done':''}${miss?' miss':''}"><button class="chk" data-k="${s.key}" aria-pressed="${d}" aria-label="تم حضور حصة ${esc(fD.format(s.d))}">${d?'✓':''}</button><div class="t"><b>${esc(fD.format(s.d))}</b><small>${s.t}${miss?' · لسه متسجلتش':''}</small><div class="topic">الموضوع: <b>${esc(tp)}</b></div>${s.id!=='ext'?`<details class="mv"><summary>${S.moves[s.key]?'موعد متغير · ':''}تغيير اليوم</summary><div class="row"><input type="date" data-mv="${s.key}" value="${iso(s.d)}" aria-label="تاريخ الحصة">${S.moves[s.key]?`<button class="btn" data-rs="${s.key}">رجوع للمعتاد</button>`:''}</div></details>`:''}</div><span class="hrs">${hrs(s.h)}</span></div>`}).join('');
+    const btn=(v,l)=>`<button data-w="${w.k}" data-m="${v}" aria-pressed="${w.m===v}">${l}</button>`;
+    return `<article class="wk${w.m==='off'?' off':''}${w===curW?' cur':''}"><div class="wkh"><b>أسبوع ${i+1}</b><span>${esc(fS.format(w.slots[0]?w.slots[0].d:w.sat))} – ${esc(fS.format(w.slots.length?w.slots.at(-1).d:w.sun))} · ${wh?hrs(wh):'ملغي'}</span></div><div class="seg" role="group" aria-label="نوع الأسبوع">${btn('n','4 ساعات')}${btn('x','+ ساعة إضافية')}${btn('off','إلغاء الأسبوع')}</div>${sl||'<p class="hint">الأسبوع ده ملغي، والجدول اتأجل أسبوعين.</p>'}</article>`;
+  }).join('');
+
+  const modsH=MODS.map(m=>{
+    const n=m.l.filter((_,i)=>S.les[m.id+'-'+i]).length,p=Math.round(n/m.l.length*100);
+    const li=m.l.map((t,i)=>{const k=m.id+'-'+i,c=!!S.les[k];return `<li><label><input type="checkbox" data-l="${k}"${c?' checked':''}><span class="${c?'dn':''}">${i+1}. ${esc(t)}</span></label></li>`}).join('');
+    return `<details class="mod"><summary><div class="mt"><b>${m.ar}</b><span>${m.en} · ${hrs(m.h)}</span></div><div class="mp">${n} / ${m.l.length}</div><div class="mbar"><i class="${p===100?'full':''}" style="width:${p}%"></i></div></summary><ul class="lessons">${li}</ul></details>`}).join('');
+
+  const saveTxt=mode==='gh'?(tok?(timer?'جاري الحفظ على GitHub…':ghErr||'وضع المدرب · محفوظ ومتزامن'):'عرض فقط · بيتحدث لوحده'):ro?'عرض فقط':mode==='shared'?(timer?'جاري الحفظ…':'التقدم محفوظ ومتزامن'):mode==='local'?'محفوظ على الجهاز ده بس':'';
+  document.getElementById('app').innerHTML=`
+<header><div class="wrap">
+ <div class="top"><span class="brand">مسار الفريق الأحمر · CEH Entry Levels 1 &amp; 2</span><span class="row">${saveTxt?`<span class="save" id="sv">${esc(saveTxt)}</span>`:''}${mode==='gh'?(tok?'<button class="hb" id="lo">خروج المدرب</button>':'<button class="hb" id="li">دخول المدرب</button>'):''}</span></div>${mode==='gh'&&gate&&!tok?`<form class="gate" id="gf"><label for="tk">مفتاح GitHub الخاص بالمدرب</label><input id="tk" type="password" autocomplete="off" placeholder="github_pat_…"><p>المفتاح بيتحفظ على جهازك بس وبيستخدم لحفظ التقدم في الريبو. الطالب مش محتاجه.</p><div class="row"><button class="hb" type="submit">دخول</button><button class="hb" type="button" id="gx">إلغاء</button></div>${gateErr?`<p>${esc(gateErr)}</p>`:''}</form>`:''}
+ <h1>متابعة كورس CEH</h1>
+ <p class="sub">${S.student?`الطالب: <b>${esc(S.student)}</b> · `:''}50 ساعة · أسبوع شغال وأسبوع راحة · السبت والأحد من 2 لـ 4 العصر (توقيت دبي)</p>
+ <div class="kpis">
+  <div class="kpi"><small>الساعات المنجزة</small><strong>${done} <span>من ${TOTAL}</span></strong></div>
+  <div class="kpi"><small>الساعات المتبقية</small><strong>${TOTAL-done} <span>ساعة</span></strong></div>
+  <div class="kpi"><small>الحصص</small><strong>${doneN} <span>من ${slots.length}</span></strong></div>
+  <div class="kpi"><small>الانتهاء المتوقع</small><strong style="font-size:clamp(18px,2.4vw,24px)">${esc(fY.format(P.end))}</strong></div>
+ </div>
+ <div class="bar" role="img" aria-label="التقدم ${pct}%"><i style="width:${pct}%"></i></div>
+ <div class="barlab"><span>${pct}% من الكورس</span><span>${lesD} من ${lesT} درس اتشرح</span></div>
+ <div class="strip" aria-hidden="true">${strip}</div>
+ <div class="legend"><span style="--c:#d62839">ساعات اتعملت</span><span style="--c:#ffffff40">أسبوع شغال</span><span style="--c:repeating-linear-gradient(135deg,#ffffff30 0 3px,transparent 3px 6px)">أسبوع راحة</span><span style="--c:#fff">الأسبوع الجاي</span></div>
+</div></header>
+<main><div class="wrap">
+<section class="next">
+ <div class="box nextc">${next?`<span class="tag">${next.d.getTime()===today.getTime()?'الحصة النهارده':'الحصة الجاية'}</span><div class="when">${esc(fD.format(next.d))}</div><div>${next.t} · ${hrs(next.h)}</div><p class="topic" style="font-size:15px;margin:10px 0 0">الموضوع المخطط: <b>${esc(topicOf(next).map(m=>m.ar+' ('+m.en+')').join(' ثم '))}</b></p>`:`<span class="tag">مبروك</span><div class="when">الكورس خلص 🎉</div><div>كل الحصص اتسجلت.</div>`}</div>
+ <div class="box set">
+  <label for="st">بداية الكورس (سبت أول أسبوع)</label>
+  <input type="date" id="st" value="${esc(S.start)}">
+  <p class="hint">لو اخترت يوم غير السبت، الجدول بيبدأ من سبت نفس الأسبوع.</p>
+  <label for="nm" style="margin-top:12px">اسم الطالب</label>
+  <input type="text" id="nm" value="${esc(S.student)}" placeholder="اكتب اسم الطالب" maxlength="60">
+  <label class="sw"><input type="checkbox" id="ex"${S.extra?' checked':''}> <span>ساعة إضافية في كل أسبوع شغال (الأحد 4 لـ 5)</span></label>
+  <div class="cmp"><div class="${S.extra?'':'cur'}">من غير ساعة إضافية<b>${esc(fY.format(pN.end))}</b></div><div class="${S.extra?'cur':''}">بساعة إضافية كل أسبوع<b>${esc(fY.format(pX.end))}</b></div></div>
+ </div>
+</section>
+<section>
+ <h2>جدول الحصص</h2>
+ <p class="lead">علّم ✓ على كل حصة بعد ما تخلص. وتقدر تزود ساعة أو تلغي أسبوع معين، والجدول وتاريخ الانتهاء بيتحسبوا تاني لوحدهم.</p>
+ <div class="tools"><button class="btn" id="undo"${undo.length?'':' disabled'}>تراجع عن آخر تعديل</button></div>
+ <div class="weeks">${weeksH}</div>
+</section>
+<section>
+ <h2>محتوى الكورس</h2>
+ <p class="lead">${MODS.length} محاور و${lesT} درس من خطة الكورس. الساعات المقترحة لكل محور مجموعها 50 ساعة، وهي اللي بتحدد موضوع كل حصة في الجدول.</p>
+ <div class="mods">${modsH}</div>
+</section>
+</div></main>
+<footer><div class="wrap">المواعيد بتوقيت دبي. الحصة العادية ساعتين، والساعة الإضافية بعد حصة الأحد مباشرة. الأسبوع الملغي بيأجل باقي الجدول أسبوعين عشان نفضل على نظام أسبوع آه وأسبوع لأ.</div></footer>`;
+  document.body.classList.toggle('ro',ro);
+}
+
+function change(fn){undo.push(JSON.stringify(S));if(undo.length>30)undo.shift();fn();render();save()}
+function doc(){
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>'+HEAD+'<style id="css">'+CSS+'</style>\n</head>\n<body>\n<div id="app"><header><div class="wrap"><h1>متابعة كورس CEH</h1><p class="sub">جاري التحميل…</p></div></header></div>\n<script type="application/json" id="state">'+json+'<\/script>\n<script id="main">'+SRC+'<\/script>\n</body>\n</html>\n';
+}
+let art=null;
+function save(){
+  if(mode==='gh'){if(!tok)return;clearTimeout(timer);timer=setTimeout(async()=>{try{await ghPut();ghErr=''}catch(e){ghErr='الحفظ فشل، جرّب تاني'}timer=null;render()},1500);render();return}
+  if(mode==='local'){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}return}
+  if(mode!=='shared'||ro)return;
+  clearTimeout(timer);timer=setTimeout(async()=>{
+    try{await art.publish(doc())}catch(e){const c=String(e&&(e.code||e.message||e));if(/not_granted|not_writer/.test(c)){ro=true}}
+    timer=null;render();
+  },1800);
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='li'){gate=true;gateErr='';render();document.getElementById('tk')?.focus();return}
+  if(e.target.id==='gx'){gate=false;render();return}
+  if(e.target.id==='lo'){tok=null;try{localStorage.removeItem(TK)}catch(x){}ro=true;render();return}
+  if(ro)return;
+  const k=e.target.closest('[data-k]');if(k){change(()=>{const v=k.dataset.k;if(S.done[v])delete S.done[v];else S.done[v]=1});return}
+  const w=e.target.closest('[data-w]');if(w){change(()=>{const m=w.dataset.m,def=S.extra?'x':'n';if(m===def)delete S.weeks[w.dataset.w];else S.weeks[w.dataset.w]=m});return}
+  const rs=e.target.closest('[data-rs]');if(rs){change(()=>{delete S.moves[rs.dataset.rs]});return}
+  if(e.target.id==='undo'&&undo.length){S=JSON.parse(undo.pop());render();save()}
+});
+document.addEventListener('change',e=>{
+  if(ro)return;const t=e.target;
+  if(t.dataset.mv&&t.value){const v=t.dataset.mv;change(()=>{S.moves[v]=t.value})}
+  else if(t.dataset.l){const v=t.dataset.l;change(()=>{if(t.checked)S.les[v]=1;else delete S.les[v]})}
+  else if(t.id==='st'&&t.value)change(()=>{S.start=t.value});
+  else if(t.id==='ex')change(()=>{S.extra=t.checked;for(const k in S.weeks)if(S.weeks[k]===(S.extra?'x':'n'))delete S.weeks[k]});
+  else if(t.id==='nm')change(()=>{S.student=t.value.trim()});
+});
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.mod')){const o=[...document.querySelectorAll('details.mod')].map(d=>d.open);openState=o}},true);
+let openState=null;
+const _r=render;render=function(){const o=openState;_r();if(o)document.querySelectorAll('details.mod').forEach((d,i)=>d.open=!!o[i])};
+
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='gf')return;e.preventDefault();
+  const v=document.getElementById('tk').value.trim();if(!v)return;
+  try{const r=await fetch(API.replace(/\/contents.*$/,''),{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'}});const j=await r.json();
+    if(!r.ok||!j.permissions||!j.permissions.push)throw 0;
+    tok=v;try{localStorage.setItem(TK,v)}catch(x){}gate=false;ro=false;const d=await ghGet();if(d)S=Object.assign(S,d);render();
+  }catch(x){gateErr='المفتاح ده مش شغال أو مالوش صلاحية كتابة على الريبو.';render()}
+});
+const GH=(()=>{const h=location.hostname;if(!/\.github\.io$/.test(h))return null;const o=h.split('.')[0];const r=location.pathname.split('/').filter(Boolean)[0]||h;return{o,r}})();
+const TK='ceh-dash-token',BR='progress';
+const API=GH?`https://api.github.com/repos/${GH.o}/${GH.r}/contents/progress.json`:'';
+let tok=null,sha=null,gate=false,gateErr='',ghErr='',lastRaw='';
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const hdr=()=>Object.assign({Accept:'application/vnd.github+json'},tok?{Authorization:'Bearer '+tok}:{});
+async function ghGet(){
+  const r=await fetch(API+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+  if(r.status===404){sha=null;return null}
+  if(!r.ok)throw r.status;
+  const j=await r.json();sha=j.sha;const raw=b64d(j.content);
+  if(raw===lastRaw)return null;lastRaw=raw;return JSON.parse(raw);
+}
+async function ghPut(retry){
+  const raw=JSON.stringify(S,null,1);
+  const r=await fetch(API,{method:'PUT',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify(Object.assign({message:'Update course progress',content:b64e(raw),branch:BR},sha?{sha}:{}))});
+  if((r.status===409||r.status===422)&&!retry){const keep=JSON.stringify(S);await ghGet().catch(()=>{});S=JSON.parse(keep);return ghPut(true)}
+  if(!r.ok)throw r.status;
+  const j=await r.json();sha=j.content.sha;lastRaw=raw;
+}
+render();
+(async()=>{
+  if(GH){mode='gh';try{tok=localStorage.getItem(TK)}catch(e){}ro=!tok;
+    const pull=async()=>{if(timer)return;try{const d=await ghGet();if(d){S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{}},d);render()}}catch(e){}};
+    await pull();render();setInterval(()=>{if(!tok&&!document.hidden)pull()},90000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tok)pull()});
+    return}
+  try{art=window.claude&&window.claude.use?await window.claude.use('artifact'):null}catch(e){art=null}
+  if(art){mode='shared'}else{mode='local';try{const l=localStorage.getItem(LS);if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}}
+  render();
+})();
+}</script>
+</body>
+</html>
