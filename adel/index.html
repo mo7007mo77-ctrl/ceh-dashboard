@@ -380,6 +380,7 @@ small,.lead,.sub,.pw,.pd,.hint,.app small,.kpi span,.brand,.save,.tl,.note,.topi
 .tabs a[aria-current]{color:#fff}
 b,strong,h1,h2,h3,.app b{font-weight:700}
 .pnote,.psum,.pl,.pdisc span,.pst,footer p,footer{font-size:15px}
+.mt{display:flex;flex-direction:column;gap:2px}.mt span{margin:0;font-size:14px}
 </style>
 </head>
 <body>
@@ -467,7 +468,7 @@ function render(){
   const modsH=MODS.map(m=>{
     const n=m.l.filter((_,i)=>S.les[m.id+'-'+i]).length,p=Math.round(n/m.l.length*100);
     const li=m.l.map((t,i)=>{const k=m.id+'-'+i,c=!!S.les[k];return `<li><label><input type="checkbox" data-l="${k}"${c?' checked':''}><span class="${c?'dn':''}">${i+1}. ${esc(t)}</span></label></li>`}).join('');
-    return `<details class="mod" data-o="m-${m.id}"><summary><div class="mt"><b>${m.ar}</b><span>${m.en} · ${hrs(m.h)}</span></div><div class="mp">${n} / ${m.l.length}</div><div class="mbar"><i class="${p===100?'full':''}" style="width:${p}%"></i></div></summary><ul class="lessons">${li}</ul></details>`}).join('');
+    return `<details class="mod" data-o="m-${m.id}"><summary><div class="mt"><b>${m.ar}</b><span><bdi dir="ltr">${m.en}</bdi> · ${hrs(m.h)}</span></div><div class="mp">${n} / ${m.l.length}</div><div class="mbar"><i class="${p===100?'full':''}" style="width:${p}%"></i></div></summary><ul class="lessons">${li}</ul></details>`}).join('');
 
   const qs=MODS.filter(m=>S.quiz[m.id]!=null),avg=qs.length?Math.round(qs.reduce((a,m)=>a+S.quiz[m.id],0)/qs.length):null;
   const labAll=slots.filter(s=>S.labs[s.key]&&S.labs[s.key].t),labOk=labAll.filter(s=>S.labs[s.key].d).length;
