@@ -127,6 +127,22 @@ h2{font-size:24px;font-weight:600;line-height:1.3;margin:0 0 4px}
 .qr input{min-height:40px;width:100%;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 .big{font-size:22px;color:var(--gold2);font-weight:600}
 .mods{display:grid;gap:10px}
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pc{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.pc b{font-weight:600}
+.pst{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.pc.due{border-color:rgba(212,175,106,.6);background:linear-gradient(160deg,rgba(212,175,106,.12),transparent 70%),var(--s1)}
+.pc.due .pst{color:var(--gold2);border-color:var(--gold)}
+.pc.paid .pst{color:var(--ok);border-color:var(--ok)}
+.pc.paid .pam{color:var(--mute)}
+.pam{font-family:"Alexandria",sans-serif;font-size:28px;font-weight:600;margin-top:6px;color:var(--gold2)}
+.pam span{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:400;color:var(--mute)}
+.pw{font-size:13px;color:var(--mute)}.pd{font-size:14px}
+.pb{margin-top:8px;min-height:38px;font-size:13px}
+.psum{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--mute)}.psum b{color:var(--gold2);font-weight:600}.psum .mbar{margin-top:10px}
+.pnote{margin-bottom:12px;padding:12px 16px;border-radius:14px;background:var(--gs);border:1px solid rgba(212,175,106,.35);color:var(--gold2);font-size:14px}
+.ro .pb{display:none}
+@media(max-width:860px){.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cm{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}.cm .mbar{margin-top:8px}
 details.mod{background:var(--s1);border:1px solid var(--line);border-radius:16px}
 details.mod[open]{border-color:rgba(212,175,106,.35)}
@@ -153,7 +169,7 @@ footer{border-top:1px solid var(--hair);padding:22px 0 44px;color:var(--mute);fo
 </head>
 <body>
 <div id="app"><header><div class="wrap"><h1>متابعة كورس CEH</h1><p class="sub">جاري التحميل…</p></div></header></div>
-<script type="application/json" id="state">{"start":"2026-12-12","extra":false,"student":"عادل الدرمكي","weeks":{},"done":{},"les":{},"moves":{"0-sat":"2026-12-15","0-sun":"2026-12-16"},"notes":{},"labs":{},"quiz":{}}</script>
+<script type="application/json" id="state">{"start":"2026-12-12","extra":true,"student":"عادل الدرمكي","weeks":{},"done":{},"les":{},"moves":{"0-sat":"2026-12-15","0-sun":"2026-12-16"},"notes":{},"labs":{},"quiz":{},"pay":{}}</script>
 <script id="main">{
 const SRC=document.getElementById('main').textContent;
 const CSS=document.getElementById('css').textContent;
@@ -172,7 +188,7 @@ const MODS=[
 let acc=0;for(const m of MODS){m.from=acc;acc+=m.h;m.to=acc}
 
 let S;try{S=JSON.parse(document.getElementById('state').textContent)}catch(e){S={}}
-S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{}},S);
+S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{},pay:{}},S);
 let mode='init',ro=false,timer=null,undo=[];
 const LS='ceh-dash-v1';
 
@@ -241,6 +257,11 @@ function render(){
   const qs=MODS.filter(m=>S.quiz[m.id]!=null),avg=qs.length?Math.round(qs.reduce((a,m)=>a+S.quiz[m.id],0)/qs.length):null;
   const labAll=slots.filter(s=>S.labs[s.key]&&S.labs[s.key].t),labOk=labAll.filter(s=>S.labs[s.key].d).length;
   const quizH=MODS.map(m=>{const q=S.quiz[m.id];return `<div class="qr"><span class="qn">${m.ar}</span><div class="qb"><i style="width:${q==null?0:q}%"></i></div><span class="qv">${q==null?'—':q+'%'}</span><input type="number" min="0" max="100" inputmode="numeric" data-qz="${m.id}" value="${q==null?'':q}" aria-label="درجة كويز ${m.ar}" placeholder="الدرجة"></div>`}).join('');
+  const PAY=[0,12.5,25,37.5],AMT=2200,TOTP=8800,nf=new Intl.NumberFormat('en-US');
+  const pays=PAY.map((h,i)=>{const sl=slots.find(x=>x.from>=h);const d=sl?sl.d:P.end;const paid=!!S.pay[i];const due=!paid&&(done>=h||d<=today);return{i,h,d,paid,due}});
+  const paidSum=pays.filter(x=>x.paid).length*AMT,nxt=pays.find(x=>!x.paid);
+  const soon=nxt&&!nxt.due&&(nxt.d-today)/864e5<=7;
+  const payH=pays.map(x=>`<div class="pc${x.paid?' paid':x.due?' due':''}"><div class="row" style="justify-content:space-between"><b>الدفعة ${x.i+1}</b><span class="pst">${x.paid?'اتدفعت':x.due?'مستحقة':'قادمة'}</span></div><div class="pam">${nf.format(AMT)} <span>درهم</span></div><div class="pw">${x.h===0?'قبل أول حصة':'بعد '+String(x.h).replace('.5','.5')+' ساعة من الكورس'}</div><div class="pd">${esc(fD.format(x.d))}</div><button class="btn pb" data-pay="${x.i}">${x.paid?'إلغاء التسجيل':'تسجيل إنها اتدفعت'}</button></div>`).join('');
   const saveTxt=mode==='gh'?(tok?(timer?'جاري الحفظ على GitHub…':ghErr||'وضع المدرب · محفوظ ومتزامن'):'عرض فقط · بيتحدث لوحده'):ro?'عرض فقط':mode==='shared'?(timer?'جاري الحفظ…':'التقدم محفوظ ومتزامن'):mode==='local'?'محفوظ على الجهاز ده بس':'';
   document.getElementById('app').innerHTML=`
 <header><div class="wrap">
@@ -274,6 +295,13 @@ function render(){
   <label class="sw"><input type="checkbox" id="ex"${S.extra?' checked':''}> <span>ساعة إضافية في كل أسبوع شغال (الأحد 4 لـ 5)</span></label>
   <div class="cmp"><div class="${S.extra?'':'cur'}">من غير ساعة إضافية<b>${esc(fY.format(pN.end))}</b></div><div class="${S.extra?'cur':''}">بساعة إضافية كل أسبوع<b>${esc(fY.format(pX.end))}</b></div></div>
  </div>
+</section>
+<section>
+ <h2>خطة الدفع</h2>
+ <p class="lead">إجمالي الكورس ${nf.format(TOTP)} درهم على 4 دفعات متساوية، كل دفعة مرتبطة بمرحلة في الكورس، فالتاريخ بيتظبط لوحده لو الجدول اتغير.</p>
+ ${nxt&&(nxt.due||soon)?`<div class="pnote">${nxt.due?`الدفعة ${nxt.i+1} (${nf.format(AMT)} درهم) مستحقة دلوقتي. شكراً لالتزامك.`:`تذكير لطيف: الدفعة ${nxt.i+1} (${nf.format(AMT)} درهم) ميعادها ${esc(fD.format(nxt.d))}.`}</div>`:''}
+ <div class="psum"><div class="row" style="justify-content:space-between"><span>اتدفع <b>${nf.format(paidSum)}</b> من ${nf.format(TOTP)} درهم</span><span>المتبقي ${nf.format(TOTP-paidSum)} درهم</span></div><div class="mbar"><i style="width:${paidSum/TOTP*100}%"></i></div></div>
+ <div class="pay">${payH}</div>
 </section>
 <section>
  <h2>جدول الحصص</h2>
@@ -319,6 +347,7 @@ document.addEventListener('click',e=>{
   if(ro)return;
   const k=e.target.closest('[data-k]');if(k){change(()=>{const v=k.dataset.k;if(S.done[v])delete S.done[v];else S.done[v]=1});return}
   const w=e.target.closest('[data-w]');if(w){change(()=>{const m=w.dataset.m,def=S.extra?'x':'n';if(m===def)delete S.weeks[w.dataset.w];else S.weeks[w.dataset.w]=m});return}
+  const pb=e.target.closest('[data-pay]');if(pb){change(()=>{const i=pb.dataset.pay;if(S.pay[i])delete S.pay[i];else S.pay[i]=1});return}
   const lb=e.target.closest('[data-lab]');if(lb){change(()=>{const x=S.labs[lb.dataset.lab];if(x)x.d=x.d?0:1});return}
   const rs=e.target.closest('[data-rs]');if(rs){change(()=>{delete S.moves[rs.dataset.rs]});return}
   if(e.target.id==='undo'&&undo.length){S=JSON.parse(undo.pop());render();save()}
@@ -370,7 +399,7 @@ async function ghPut(retry){
 render();
 (async()=>{
   if(GH){mode='gh';try{tok=localStorage.getItem(TK)}catch(e){}ro=!tok;
-    const pull=async()=>{if(timer)return;try{const d=await ghGet();if(d){S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{}},d);render()}}catch(e){}};
+    const pull=async()=>{if(timer)return;try{const d=await ghGet();if(d){S=Object.assign({start:'2026-12-12',extra:false,student:'',weeks:{},done:{},les:{},moves:{},notes:{},labs:{},quiz:{},pay:{}},d);render()}}catch(e){}};
     await pull();render();setInterval(()=>{if(!tok&&!document.hidden)pull()},90000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tok)pull()});
     return}
