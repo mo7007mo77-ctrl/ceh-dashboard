@@ -1,6 +1,6 @@
 {
  "start": "2026-12-12",
- "extra": false,
+ "extra": true,
  "student": "عادل الدرمكي",
  "weeks": {},
  "done": {},
@@ -8,5 +8,8 @@
  "moves": {
   "0-sat": "2026-12-15",
   "0-sun": "2026-12-16"
- }
+ },
+ "notes": {},
+ "labs": {},
+ "quiz": {}
 }
