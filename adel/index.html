@@ -473,7 +473,7 @@ function render(){
   const qs=MODS.filter(m=>S.quiz[m.id]!=null),avg=qs.length?Math.round(qs.reduce((a,m)=>a+S.quiz[m.id],0)/qs.length):null;
   const labAll=slots.filter(s=>S.labs[s.key]&&S.labs[s.key].t),labOk=labAll.filter(s=>S.labs[s.key].d).length;
   const quizH=MODS.map(m=>{const q=S.quiz[m.id];return `<div class="qr"><span class="qn">${m.ar}</span><div class="qb"><i style="width:${q==null?0:q}%"></i></div><span class="qv">${q==null?'—':q+'%'}</span><input type="number" min="0" max="100" inputmode="numeric" data-qz="${m.id}" value="${q==null?'':q}" aria-label="درجة كويز ${m.ar}" placeholder="الدرجة"></div>`}).join('');
-  const F=Object.assign({orig:10500,total:8800,amts:[3400,1800,1800,1800],at:[0,12.5,25,37.5]},S.fee||{});
+  const F=Object.assign({orig:10500,total:8800,amts:[2600,2600,1800,1800],at:[0,12.5,25,37.5]},S.fee||{});
   const PAY=F.at,AMTS=F.amts,TOTP=F.total,ORIG=F.orig,nf=new Intl.NumberFormat('en-US');
   const pays=PAY.map((h,i)=>{const sl=slots.find(x=>x.from>=h);const d=sl?sl.d:P.end;const paid=!!S.pay[i];const due=!paid&&(done>=h||d<=today);return{i,h,d,paid,due,a:AMTS[i]}});
   const paidSum=pays.filter(x=>x.paid).reduce((t,x)=>t+x.a,0),nxt=pays.find(x=>!x.paid);
