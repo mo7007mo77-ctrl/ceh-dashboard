@@ -3,7 +3,9 @@
  "extra": true,
  "student": "عادل الدرمكي",
  "weeks": {},
- "done": {},
+ "done": {
+  "0-sun": 1
+ },
  "les": {},
  "moves": {
   "0-sat": "2026-12-15",
