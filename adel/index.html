@@ -19,8 +19,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 h1,h2,.who,.when,.kpi strong,.rc b,.wkh b,.qv,.big{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif}
-header{padding:22px 0 8px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+header{padding:18px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
 .brand::before{content:"";width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--goldd));box-shadow:0 4px 16px rgba(212,175,106,.35)}
 .save{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--gs);color:var(--gold2);border:1px solid rgba(212,175,106,.25)}
@@ -29,7 +29,7 @@ header{padding:22px 0 8px}
 .gate{margin-top:16px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;max-width:520px}
 .gate input{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;direction:ltr}
 .gate p{margin:0;font-size:13px;color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:34px 0 26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:30px 0 26px}
 h1{font-size:clamp(34px,5.6vw,54px);line-height:1.15;margin:0 0 10px;font-weight:700;color:#fff}
 .who{font-size:clamp(18px,2.2vw,22px);font-weight:600;margin:0 0 4px;color:var(--gold2)}
 .sub{color:var(--mute);margin:0}
@@ -175,6 +175,31 @@ footer{border-top:1px solid var(--hair);padding:22px 0 44px;color:var(--mute);fo
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.ring{order:-1;margin-inline:auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.qr,.ro .qr{grid-template-columns:minmax(0,1fr) 4em}.qb{grid-column:1/-1;grid-row:2}.qr input{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(13,18,32,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:8px}
+.tw{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ro .tabs [data-tc]{display:none}
+.mt2{padding:22px 0 6px;font-family:"Alexandria",sans-serif;font-size:20px;color:var(--mute)}.mt2 b{color:var(--ink);font-weight:500}
+.next{grid-template-columns:minmax(0,1fr)!important}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s1);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.mini:hover{background:var(--s2)}.mini:focus-visible{outline:2px solid var(--gold)}
+.mini small{color:var(--mute);font-size:13px}.mini b{font-family:"Alexandria",sans-serif;font-weight:500;font-size:22px;color:var(--ink)}.mini span{color:var(--mute);font-size:13px}
+section[data-p="overview"]{margin-bottom:20px}
+@media(max-width:860px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .tabs{position:fixed;top:auto;bottom:0;inset-inline:0;margin:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+ .tw{padding:0 4px;gap:0;justify-content:space-around;overflow:visible}
+ .tabs a{flex:1;flex-direction:column;gap:3px;justify-content:center;min-height:60px;padding:6px 2px;font-size:11px;border-bottom:0;border-top:2px solid transparent}
+ .tabs a[aria-current]{border-top-color:var(--gold);border-bottom-color:transparent}
+ .tabs svg{width:22px;height:22px}
+ body{padding-bottom:80px}
+}
 /* calm */
 :root{--bg:#0d1220;--s1:#131a2a;--s2:#172033;--line:rgba(255,255,255,.07);--hair:rgba(255,255,255,.05);--ink:#e4e8f0;--mute:#8790a5;--gold:#c9a866;--gold2:#dcc28c;--goldd:#a88a4e;--gs:rgba(201,168,102,.10)}
 body{background-image:none;line-height:1.7}
@@ -338,7 +363,11 @@ function render(){
   document.getElementById('app').innerHTML=`
 <header><div class="wrap">
  <div class="top"><span class="brand">مسار الفريق الأحمر · CEH Entry Levels 1 &amp; 2</span><span class="row">${saveTxt?`<span class="save" id="sv">${esc(saveTxt)}</span>`:''}${mode==='gh'?(tok?'<button class="hb" id="lo">خروج المدرب</button>':'<button class="hb" id="li">دخول المدرب</button>'):''}</span></div>${mode==='gh'&&gate&&!tok?`<form class="gate" id="gf"><label for="tk">مفتاح GitHub الخاص بالمدرب</label><input id="tk" type="password" autocomplete="off" placeholder="github_pat_…"><p>المفتاح بيتحفظ على جهازك بس وبيستخدم لحفظ التقدم في الريبو. الطالب مش محتاجه.</p><div class="row"><button class="hb" type="submit">دخول</button><button class="hb" type="button" id="gx">إلغاء</button></div>${gateErr?`<p>${esc(gateErr)}</p>`:''}</form>`:''}
- <div class="hero"><div class="ht">
+</div></header>
+<nav class="tabs" aria-label="أقسام الداش بورد"><div class="wrap tw"><a href="#overview" data-tab="overview"${tab==='overview'?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="#sessions" data-tab="sessions"${tab==='sessions'?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>الحصص</span></a><a href="#content" data-tab="content"${tab==='content'?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>المحتوى</span></a><a href="#grades" data-tab="grades"${tab==='grades'?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>الدرجات</span></a><a href="#payments" data-tab="payments"${tab==='payments'?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>الدفع</span></a><a href="#setup" data-tab="setup"${tab==='setup'?' aria-current="page"':''} data-tc><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></a></div></nav>
+<div class="wrap">
+ <div class="mt2" data-p="sessions content grades payments setup"><b>كورس CEH</b>${S.student?` · ${esc(S.student)}`:''}</div>
+ <div class="hero" data-p="overview"><div class="ht">
  <h1>كورس CEH</h1>
  ${S.student?`<p class="who">${esc(S.student)}</p>`:''}<p class="sub">50 ساعة تدريب · أسبوع شغال وأسبوع راحة · السبت والأحد من 2 لـ 4 العصر بتوقيت دبي</p>
  <div class="kpis">
@@ -349,15 +378,25 @@ function render(){
  </div></div>
  <div class="ring" role="img" aria-label="التقدم ${pct}%"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d9a3"/><stop offset="1" stop-color="#a9853f"/></linearGradient></defs><circle class="tr" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="pr" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="${(326.73*(1-pct/100)).toFixed(2)}"/></svg><div class="rc"><b>${pct}%</b><span>من الكورس</span></div></div>
  </div>
- <div class="tl">
+ <div class="tl" data-p="overview">
   <div class="tlh"><span><b>خط سير الكورس</b> · ${P.weeks.filter(w=>w.m!=='off').length} أسبوع تدريب</span><span>${lesD} من ${lesT} درس اتشرح${labAll.length?` · ${labOk} من ${labAll.length} لاب اتسلم`:''}</span></div>
   <div class="strip" aria-hidden="true">${strip}</div>
   <div class="legend"><span style="--c:linear-gradient(135deg,#f1d9a3,#a9853f)">ساعات اتعملت</span><span style="--c:#2b3956">أسبوع تدريب</span><span style="--c:#1c2740">أسبوع راحة</span></div>
  </div>
-</div></header>
+</div>
 <main><div class="wrap">
-<section class="next">
+<section class="next" data-p="overview">
  <div class="box nextc">${next?`<span class="tag">${next.d.getTime()===today.getTime()?'محاضرة النهارده':'المحاضرة الجاية'} · رقم ${next.n} من ${slots.length}</span><div class="when">${esc(fD.format(next.d))}</div><div>${next.t} · ${hrs(next.h)}</div><p class="topic" style="font-size:15px;margin:10px 0 0">الموضوع المخطط: <b>${esc(topicOf(next).map(m=>m.ar+' ('+m.en+')').join(' ثم '))}</b></p>${topicOf(next).map(m=>{const n=m.l.filter((_,i)=>S.les[m.id+'-'+i]).length;const nx=m.l.find((_,i)=>!S.les[m.id+'-'+i]);return `<div class="cm"><div class="row" style="justify-content:space-between"><span>${m.ar}</span><span class="mp">${n} / ${m.l.length} درس</span></div><div class="mbar"><i style="width:${Math.round(n/m.l.length*100)}%"></i></div>${nx?`<p class="hint">الدرس الجاي: <span dir="ltr">${esc(nx)}</span></p>`:''}</div>`}).join('')}`:`<span class="tag">مبروك</span><div class="when">الكورس خلص 🎉</div><div>كل الحصص اتسجلت.</div>`}</div>
+
+</section>
+<section data-p="overview"><div class="minis">
+ <button class="mini" data-go="payments"><small>الدفعة الجاية</small><b>${nxt?nf.format(nxt.a)+' درهم':'اتدفع بالكامل'}</b><span>${nxt?(nxt.due?'مستحقة دلوقتي':esc(fD.format(nxt.d))):'شكراً'}</span></button>
+ <button class="mini" data-go="grades"><small>متوسط الدرجات</small><b>${avg==null?'—':avg+'%'}</b><span>${qs.length} من ${MODS.length} كويز</span></button>
+ <button class="mini" data-go="sessions"><small>اللابات</small><b>${labAll.length?labOk+' / '+labAll.length:'—'}</b><span>${labAll.length?'لاب اتسلم':'لسه مفيش لابات'}</span></button>
+ <button class="mini" data-go="content"><small>الدروس</small><b>${lesD} / ${lesT}</b><span>درس اتشرح</span></button>
+</div></section>
+<section data-p="setup">
+ <h2>الإعدادات</h2><p class="lead">بيانات الطالب والجدول. التعديلات هنا بتغيّر المواعيد وتواريخ الدفعات لوحدها.</p>
  <div class="box set">
   <label for="st">بداية الكورس (سبت أول أسبوع)</label>
   <input type="date" id="st" value="${esc(S.start)}">
@@ -369,7 +408,7 @@ function render(){
   <div class="cmp"><div class="${S.extra?'':'cur'}">من غير محاضرات إضافية<b>${esc(fY.format(pN.end))}</b></div><div class="${S.extra?'cur':''}">بمحاضرة إضافية كل أسبوع<b>${esc(fY.format(pX.end))}</b></div></div>
  </div>
 </section>
-<section>
+<section data-p="payments">
  <h2>خطة الدفع</h2>
  <p class="lead">إجمالي الكورس ${nf.format(TOTP)} درهم على ${AMTS.length} دفعات: دفعة أولى عند بداية الكورس، والباقي مرتبط بمراحل الكورس، فالتاريخ بيتظبط لوحده لو الجدول اتغير.</p>
  ${nxt&&(nxt.due||soon)?`<div class="pnote">${nxt.due?`الدفعة ${nxt.i+1} (${nf.format(nxt.a)} درهم) مستحقة دلوقتي. شكراً لالتزامك.`:`تذكير لطيف: الدفعة ${nxt.i+1} (${nf.format(nxt.a)} درهم) ميعادها ${esc(fD.format(nxt.d))}.`}</div>`:''}
@@ -377,18 +416,18 @@ function render(){
  <div class="psum"><div class="row" style="justify-content:space-between"><span>اتدفع <b>${nf.format(paidSum)}</b> من ${nf.format(TOTP)} درهم</span><span>المتبقي ${nf.format(TOTP-paidSum)} درهم</span></div><div class="mbar"><i style="width:${paidSum/TOTP*100}%"></i></div></div>
  <div class="pay">${payH}</div>
 </section>
-<section>
+<section data-p="sessions">
  <h2>جدول الحصص</h2>
  <p class="lead">علّم ✓ على كل حصة بعد ما تخلص. وتقدر تزود محاضرة إضافية أو تلغي أسبوع معين، والجدول وتاريخ الانتهاء بيتحسبوا تاني لوحدهم.</p>
  <div class="tools"><button class="btn" id="undo"${undo.length?'':' disabled'}>تراجع عن آخر تعديل</button></div>
  <div class="weeks">${weeksH}</div>
 </section>
-<section>
+<section data-p="grades">
  <h2>درجات الكويزات</h2>
  <p class="lead">${avg==null?'كويز في آخر كل محور، والدرجة من 100. لسه مفيش درجات.':`المتوسط <b class="big">${avg}%</b> في ${qs.length} من ${MODS.length} كويز.`}</p>
  <div class="quiz">${quizH}</div>
 </section>
-<section>
+<section data-p="content">
  <h2>محتوى الكورس</h2>
  <p class="lead">${MODS.length} محاور و${lesT} درس من خطة الكورس. الساعات المقترحة لكل محور مجموعها 50 ساعة، وهي اللي بتحدد موضوع كل حصة في الجدول.</p>
  <div class="mods">${modsH}</div>
@@ -438,9 +477,13 @@ document.addEventListener('change',e=>{
   else if(t.id==='xd')change(()=>{S.xoff=+t.value});
   else if(t.id==='nm')change(()=>{S.student=t.value.trim()});
 });
+const TABS=['overview','sessions','content','grades','payments','setup'];
+let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);tab=TABS.includes(t)?t:'overview';render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
 const openSet=new Set();
 document.addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.o;if(o){if(e.target.open)openSet.add(o);else openSet.delete(o)}},true);
-const _r=render;render=function(){_r();document.querySelectorAll('details[data-o]').forEach(d=>{if(openSet.has(d.dataset.o))d.open=true})};
+const _r=render;render=function(){if(ro&&tab==='setup')tab='overview';_r();document.querySelectorAll('[data-p]').forEach(el=>{el.hidden=!el.dataset.p.split(' ').includes(tab)});document.querySelectorAll('details[data-o]').forEach(d=>{if(openSet.has(d.dataset.o))d.open=true})};
 
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='gf')return;e.preventDefault();

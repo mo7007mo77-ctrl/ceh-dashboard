@@ -165,6 +165,13 @@ footer{border-top:1px solid var(--hair);padding:22px 0 44px;color:var(--mute);fo
 .kpis4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 28px}
 @media(max-width:860px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))}.add{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:4px 14px}.tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+
+[hidden]{display:none!important}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(13,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:8px}
+.tw{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* calm */
 :root{--bg:#0d1220;--s1:#131a2a;--s2:#172033;--line:rgba(255,255,255,.07);--hair:rgba(255,255,255,.05);--ink:#e4e8f0;--mute:#8790a5;--gold:#c9a866;--gold2:#dcc28c;--goldd:#a88a4e;--gs:rgba(201,168,102,.10)}
 body{background-image:none;line-height:1.7}
@@ -234,7 +241,8 @@ const h=location.hostname,seg=location.pathname.split('/').filter(Boolean);
 const O=/\.github\.io$/.test(h)?h.split('.')[0]:'mo7007mo77-ctrl',R=seg[0]&&seg[0]!=='instructor'?seg[0]:'ceh-dashboard';
 const BASE=`https://api.github.com/repos/${O}/${R}/contents/`,SITE=`${location.origin}/${R}/`,TK2='ceh-dash-token';
 let tok=null;try{tok=localStorage.getItem(TK2)}catch(e){}
-let list=[],msg='',busy=false,loadErr='';
+let list=[],msg='',busy=false,loadErr='';let tab=location.hash==='#add'?'add':'students';
+addEventListener('hashchange',()=>{tab=location.hash==='#add'?'add':'students';render()});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('en-US');
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -269,19 +277,20 @@ function render(){
 <header><div class="wrap">
  <div class="top"><span class="brand">مسار الفريق الأحمر · CEH</span><span class="save">${tok?'وضع المدرب':'عرض فقط · افتح أي داش بورد طالب وادخل بالمفتاح الأول'}</span></div>
  <div style="padding:30px 0 10px"><h1>لوحة المدرب</h1><p class="sub">كل الطلاب في مكان واحد: التقدم، الحصص، والدفعات. كل طالب ليه لينك خاص بيه.</p></div>
- <div class="kpis4">
+ <div class="kpis4" data-p="students">
   <div class="kpi"><small>عدد الطلاب</small><strong>${S.length}</strong></div>
   <div class="kpi"><small>اتدفع</small><strong>${nf.format(paid)} <span>درهم</span></strong></div>
   <div class="kpi"><small>متبقي</small><strong>${nf.format(fees-paid)} <span>درهم</span></strong></div>
   <div class="kpi"><small>دفعات مستحقة</small><strong>${due}</strong></div>
  </div>
 </div></header>
+<nav class="tabs"><div class="wrap tw"><a href="#students" ${tab==='students'?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>الطلاب</span></a><a href="#add" ${tab==='add'?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>إضافة طالب</span></a></div></nav>
 <main><div class="wrap">
-<section><h2>الطلاب</h2><p class="lead">الأرقام بتتحدث كل ما تعلّم حاجة في داش بورد الطالب.</p>
+<section data-p="students"><h2>الطلاب</h2><p class="lead">الأرقام بتتحدث كل ما تعلّم حاجة في داش بورد الطالب.</p>
 ${loadErr?`<p class="msg">${esc(loadErr)}</p>`:''}
 <table class="tbl"><thead><tr><th>الطالب</th><th>التقدم</th><th>الساعات</th><th>الحصة الجاية</th><th>الانتهاء المتوقع</th><th>المدفوع (درهم)</th><th>الدفعة الجاية</th><th>اللينك</th></tr></thead><tbody>${rows||'<tr><td colspan="8">لسه مفيش طلاب.</td></tr>'}</tbody></table>
 </section>
-<section><h2>إضافة طالب جديد</h2><p class="lead">بيتعمله داش بورد ولينك خاص بنفس شكل عادل، والمحاضرات الإضافية اختيارية تضيفها من الداش بورد بتاعه. أي حاجة تانية تقدر تعدّلها من الداش بورد بتاعه.</p>
+<section data-p="add"><h2>إضافة طالب جديد</h2><p class="lead">بيتعمله داش بورد ولينك خاص بنفس شكل عادل، والمحاضرات الإضافية اختيارية تضيفها من الداش بورد بتاعه. أي حاجة تانية تقدر تعدّلها من الداش بورد بتاعه.</p>
 <form class="box" id="af"><div class="add">
  <label>اسم الطالب<input id="an" required maxlength="60" placeholder="مثلاً: أحمد سمير"></label>
  <label>اسم اللينك (حروف إنجليزي)<input id="ai" required pattern="[a-z0-9-]{2,30}" placeholder="ahmed" dir="ltr"></label>
@@ -294,6 +303,7 @@ ${loadErr?`<p class="msg">${esc(loadErr)}</p>`:''}
 ${msg?`<p class="msg">${msg}</p>`:''}</form></section>
 </div></main>
 <footer><div class="wrap">الصفحة دي للمدرب بس، متبعتهاش للطلاب.</div></footer>`;
+  document.querySelectorAll('[data-p]').forEach(el=>{el.hidden=el.dataset.p!==tab});
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='اتنسخ'}catch(x){b.textContent=b.dataset.cp}});
 document.addEventListener('submit',async e=>{
