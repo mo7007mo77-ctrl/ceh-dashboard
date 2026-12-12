@@ -362,6 +362,10 @@ h2{font-size:30px}
 .tdot{width:12px;height:12px;border-radius:50%;background:#25d366;flex:none;box-shadow:0 0 0 4px rgba(37,211,102,.2)}
 .px{all:unset;cursor:pointer;font-size:24px;line-height:1;color:var(--mute);padding:4px 6px}
 @keyframes pin{from{opacity:0;transform:translate(-50%,-20px)}}
+
+/* lighter */
+:root{--bg:#161d2d;--s1:#1f283c;--s2:#263047;--line:rgba(255,255,255,.09);--hair:rgba(255,255,255,.06)}
+.pbox,.ptoast{background:#222c42}
 </style>
 </head>
 <body>
@@ -510,7 +514,7 @@ function render(){
 <section data-p="payments">
  <h2>خطة الدفع</h2>
  <p class="lead">إجمالي الكورس ${nf.format(TOTP)} درهم على ${AMTS.length} دفعات: دفعة أولى عند بداية الكورس، والباقي مرتبط بمراحل الكورس، فالتاريخ بيتظبط لوحده لو الجدول اتغير.</p>
- ${nxt&&(nxt.due||soon)?`<div class="pnote">${nxt.due?`الدفعة ${nxt.i+1} (${nf.format(nxt.a)} درهم) مستحقة دلوقتي. شكراً لالتزامك.`:`تذكير لطيف: الدفعة ${nxt.i+1} (${nf.format(nxt.a)} درهم) ميعادها ${esc(fD.format(nxt.d))}.`}</div>`:''}
+ ${nxt&&(nxt.due||soon)?`<div class="pnote">${nxt.due?`الدفعة ${nxt.i+1} (${nf.format(nxt.a)} درهم) مستحقة دلوقتي. برجاء الدفع في الميعاد.`:`تذكير لطيف: الدفعة ${nxt.i+1} (${nf.format(nxt.a)} درهم) ميعادها ${esc(fD.format(nxt.d))}.`}</div>`:''}
  <div class="how"><h3>طريقة الدفع</h3>${S.payHow?`<p>${esc(S.payHow).replace(/\n/g,'<br>')}</p>`:'<p class="hint">تواصل مع المدرب لتأكيد طريقة الدفع وتفاصيل التحويل.</p>'}<textarea class="tco" data-ph rows="3" placeholder="اكتب هنا طريقة الدفع (مثلاً: تحويل بنكي أو كاش) وتفاصيلها، والطالب هيشوفها">${esc(S.payHow||'')}</textarea></div>
  ${ORIG>TOTP?`<div class="price"><div><span class="pl">سعر الكورس الأساسي</span><s>${nf.format(ORIG)} درهم</s></div><div class="pdisc">خصم خاص${S.student?' لـ'+esc(S.student.split(' ')[0]):''} ${Math.round((ORIG-TOTP)/ORIG*100)}%<span>توفير ${nf.format(ORIG-TOTP)} درهم</span></div><div class="pfin"><span class="pl">السعر بعد الخصم</span><b>${nf.format(TOTP)}</b> درهم</div></div>`:''}
  <div class="psum"><div class="row" style="justify-content:space-between"><span>اتدفع <b>${nf.format(paidSum)}</b> من ${nf.format(TOTP)} درهم</span><span>المتبقي ${nf.format(TOTP-paidSum)} درهم</span></div><div class="mbar"><i style="width:${paidSum/TOTP*100}%"></i></div></div>
@@ -518,7 +522,7 @@ function render(){
 </section>
 <section data-p="sessions">
  <h2>جدول الحصص</h2>
- <p class="lead">علّم ✓ على كل حصة بعد ما تخلص. وتقدر تزود محاضرة إضافية أو تلغي أسبوع معين، والجدول وتاريخ الانتهاء بيتحسبوا تاني لوحدهم.</p>
+ <p class="lead">${ro?'مواعيد كل المحاضرات وموضوع كل محاضرة. المحاضرة اللي بتخلص بتتعلّم ✓ وبتتحسب في تقدمك.':'علّم ✓ على كل حصة بعد ما تخلص. وتقدر تزود محاضرة إضافية أو تلغي أسبوع معين، والجدول وتاريخ الانتهاء بيتحسبوا تاني لوحدهم.'}</p>
  <div class="tools"><button class="btn" id="undo"${undo.length?'':' disabled'}>تراجع عن آخر تعديل</button></div>
  <div class="weeks">${weeksH}</div>
 </section>
