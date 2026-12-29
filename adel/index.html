@@ -427,7 +427,7 @@ function plan(st,extraAll,overrides){
     if(m!=='off'){
       const list=[{id:'sat',d:sat,st:2,h:2},{id:'sun',d:sun,st:2,h:2}];
       if(m==='x')list.push({id:'ext',d:add(sat,(S.xoff==null?4:S.xoff)),st:2,h:2});
-      for(const s of list){if(h>=TOTAL)break;const mk=k+'-'+s.id;if(overrides&&S.moves[mk])s.d=parse(S.moves[mk]);const hh=Math.min(s.h,TOTAL-h);w.slots.push(Object.assign({},s,{h:hh,from:h,to:h+hh,key:k+'-'+s.id,n:++ln,t:s.st+':00 – '+(s.st+hh)+':00 م'+(s.id==='ext'?' · محاضرة إضافية':'')}));h+=hh}
+      for(const s of list){if(h>=TOTAL)break;const mk=k+'-'+s.id;if(overrides&&S.cancel&&S.cancel[mk])continue;if(overrides&&S.moves[mk])s.d=parse(S.moves[mk]);const hh=Math.min(s.h,TOTAL-h);w.slots.push(Object.assign({},s,{h:hh,from:h,to:h+hh,key:k+'-'+s.id,n:++ln,t:s.st+':00 – '+(s.st+hh)+':00 م'+(s.id==='ext'?' · محاضرة إضافية':'')}));h+=hh}
     }
     weeks.push(w);k++;
   }
